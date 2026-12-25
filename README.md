@@ -24,3 +24,7 @@ Then say "storybook this project" and name the folder.
 | `kit/` | What it copies there: the stage, stand-ins, build and checks |
 
 Needs Node 22 or later, Chrome, and about 1 GB free while it builds.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
