@@ -1,0 +1,28 @@
+{
+  "name": "component-library",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "extract": "node scripts/extract.mjs",
+    "dev": "storybook dev -p 6007 --no-open --ci",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check-stories.mjs && node scripts/check-pages.mjs && node scripts/check-flows.mjs && node scripts/audit.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@storybook/addon-a11y": "11.1.0",
+    "@storybook/addon-docs": "11.1.0",
+    "@storybook/react-vite": "11.1.0",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.0.2",
+    "axe-core": "^4.10.0",
+    "playwright-core": "1.65.0",
+    "sharp": "^0.34.0",
+    "storybook": "11.1.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.0.16"
+  }
+}

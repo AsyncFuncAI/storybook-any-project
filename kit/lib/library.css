@@ -1,0 +1,115 @@
+/* The library's own furniture: the stage a story stands on, the windows round the whole apps, the phone, the page. */
+:root { --lib-bg: #fafafa; --lib-ink: #171715; --lib-mute: #666660; --lib-line: #e7e7e7; --lib-card: #ffffff; --lib-wash: #e4f2fc; --lib-blue: var(--lib-accent, #1d5fa8); }
+:root[data-lib-theme="dark"] { --lib-bg: #000000; --lib-ink: #f1ede2; --lib-mute: #b8b8b8; --lib-line: #333333; --lib-card: #161616; --lib-wash: #202020; --lib-blue: var(--lib-accent-dark, #8cc4ff); }
+html, body { overflow: auto !important; }
+body.sb-show-main { background: var(--lib-bg) !important; user-select: text; }
+/* Weightless, so the app's own body colour wins. */
+:where(body.sb-show-main) { color: var(--lib-ink); }
+body.sb-show-main.sb-main-padded { padding: 0; }
+#storybook-root[hidden], #storybook-docs[hidden] { display: none !important; }
+.lib-label { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 10px 16px; font: 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--lib-mute); }
+.lib-label b { font-weight: 600; color: var(--lib-blue); background: var(--lib-wash); border-radius: 99px; padding: 3px 10px; }
+.lib-stage { box-sizing: border-box; margin: 0 auto; padding: 20px 20px 28px; position: relative; }
+.lib-stage[data-bare] { padding: 0; }
+.lib-lit { background: #fff; color: #111; color-scheme: light; }
+.lib-over { position: relative; min-height: 100px; }
+.iphone[data-theme-of="dark"] .iphone-screen { background: #000; color: #f1ede2; }
+/* Windows */
+.lib-fit { width: 100%; }
+.lib-fit > div { margin: 0 auto; }
+.lib-window { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--lib-line); background: var(--lib-card); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.14); box-sizing: content-box; }
+.lib-window iframe, .iphone iframe { display: block; border: 0; }
+.lib-window-bar { display: flex; gap: 7px; align-items: center; height: 34px; padding: 0 12px; border-bottom: 1px solid var(--lib-line); font: 12px -apple-system, sans-serif; color: var(--lib-mute); }
+.lib-window-bar span { margin: 0 auto; padding-right: 50px; }
+.lib-window-bar i, .lib-lights i { width: 12px; height: 12px; border-radius: 50%; background: #c9c8c0; }
+.lib-lights { position: absolute; left: 20px; top: 24px; display: flex; gap: 8px; pointer-events: none; }
+.lib-lights i:nth-child(1) { background: #ff5f57; } .lib-lights i:nth-child(2) { background: #febc2e; } .lib-lights i:nth-child(3) { background: #28c840; }
+/* The iPhone */
+.iphone-stage > .lib-fit { justify-self: stretch; }
+.iphone-stage { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 12px; padding: 12px 12px 28px; }
+.iphone { box-sizing: border-box; padding: 11px; border-radius: 66px; background: #0b0b0b; border: 1px solid #55534e; width: max-content; margin: 0 auto; }
+.iphone-screen { position: relative; border-radius: 55px; overflow: hidden; display: flex; flex-direction: column; background: #fafafa; color: #171715; isolation: isolate; transform: translateZ(0); }
+.iphone-bar { position: absolute; z-index: 80; inset: 0 0 auto; height: 54px; display: grid; grid-template-columns: 1fr 122px 1fr; align-items: center; justify-items: center; font: 600 17px -apple-system, sans-serif; pointer-events: none; padding-top: 6px; box-sizing: border-box; }
+.iphone-bar i { width: 122px; height: 36px; border-radius: 18px; background: #000; }
+.iphone-home { position: absolute; z-index: 80; left: 50%; bottom: 8px; width: 139px; height: 5px; margin-left: -69px; border-radius: 3px; background: currentColor; pointer-events: none; }
+.iphone-app { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.iphone-app[data-piece] { padding: 72px 16px 36px; flex: 1 0 auto; justify-content: center; }
+.iphone-app[data-piece][data-bare] { padding: 62px 0 34px; }
+.phone-says { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.lib-moved { margin: 0; font: 13px -apple-system, sans-serif; color: var(--lib-mute); }
+.lib-captured { margin: 0 auto; padding: 12px; width: max-content; max-width: 100%; box-sizing: border-box; display: grid; justify-items: center; gap: 10px; font: 13px/1.4 -apple-system, sans-serif; color: var(--lib-mute); }
+.lib-captured img { max-width: 100%; height: auto; border-radius: 40px; border: 1px solid var(--lib-line); box-sizing: border-box; }
+.lib-captured figcaption { max-width: 420px; text-align: center; }
+.lib-captured b { color: var(--lib-blue); }
+/* A component's page */
+.sbdocs.sbdocs-wrapper { background: var(--lib-bg); color: var(--lib-ink); padding: 28px 24px 80px; }
+.sbdocs .sbdocs-content { max-width: 1240px; }
+.lib-page { font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--lib-ink); user-select: text; }
+.lib-page h1 { font: 400 38px/1.15 system-ui, sans-serif; letter-spacing: -0.02em; margin: 0 0 8px; color: var(--lib-ink); }
+.lib-page h2 { font: 400 23px/1.25 system-ui, sans-serif; letter-spacing: -0.01em; margin: 44px 0 12px; padding: 0; border: 0; color: var(--lib-ink); }
+.lib-page h3 { font: 600 15px/1.4 -apple-system, sans-serif; margin: 28px 0 4px; color: var(--lib-ink); }
+.lib-page p { margin: 0 0 10px; max-width: 72ch; }
+.lib-page .lede { font-size: 17px; color: var(--lib-ink); }
+.lib-page code { font: 12.5px ui-monospace, "SF Mono", Menlo, monospace; background: var(--lib-wash); border-radius: 5px; padding: 2px 6px; color: var(--lib-ink); overflow-wrap: anywhere; }
+.lib-page ul { margin: 0 0 10px; padding-left: 20px; } .lib-page li { margin: 4px 0; max-width: 72ch; }
+.lib-page a { color: var(--lib-blue); }
+.lib-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
+.lib-badges span { font-size: 12px; font-weight: 600; color: var(--lib-blue); background: var(--lib-wash); border-radius: 99px; padding: 3px 11px; }
+.lib-table-wrap { overflow-x: auto; }
+.lib-page table.lib-table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 6px 0 12px; }
+.lib-page .lib-table :is(th, td) { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border: 0; border-bottom: 1px solid var(--lib-line); background: none; color: var(--lib-ink); }
+.lib-page .lib-table th { font-weight: 600; color: var(--lib-mute); }
+.lib-tokens { display: flex; flex-wrap: wrap; gap: 6px; }
+.lib-shown { border: 1px solid var(--lib-line); border-radius: 16px; overflow: hidden; background: var(--lib-bg); margin: 8px 0; }
+.lib-shown .sbdocs-preview { margin: 0; border: 0; box-shadow: none; }
+@media (max-width: 600px) { .sbdocs.sbdocs-wrapper { padding: 18px 12px 60px; } .iphone-stage { padding: 8px 6px 20px; } .lib-stage:not([data-bare]) { padding: 12px; overflow-x: auto; } }
+/* A component's parents, for their styles only: they take no room of their own. Add their class names here if they do. */
+.lib-stage .lib-inside { position: static; }
+.sbdocs .lib-page :is(p, li, td, th, h3, ul, table, .lib-badges span, p span) { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.sbdocs .lib-page .lib-badges { margin: 12px 0 18px; }
+.sbdocs .lib-page :is(p, li, td, th, h1, h2, h3, ul) { color: var(--lib-ink); } .sbdocs .lib-page .lib-table th, .sbdocs .lib-page .over-nums span { color: var(--lib-mute); }
+.sbdocs .lib-shown .sbdocs-preview, .sbdocs .lib-shown .docs-story { background: var(--lib-bg); }
+.sbdocs .lib-page h3 { margin: 30px 0 4px; }
+.sbdocs .lib-page h2 { margin: 44px 0 12px; }
+/* Walk-throughs */
+.flow { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 28px; padding: 8px 20px 32px; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--lib-ink); align-items: start; }
+.flow ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 4px; }
+.flow li { counter-increment: s; position: relative; padding: 6px 0 6px 34px; color: var(--lib-mute); }
+.flow li::before { content: counter(s); position: absolute; left: 0; top: 6px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; box-shadow: inset 0 0 0 1px var(--lib-line); }
+.flow li[data-past]::before { background: var(--lib-wash); color: var(--lib-blue); }
+.flow li[aria-current] { color: var(--lib-ink); } .flow li[aria-current]::before { background: var(--lib-blue); color: var(--lib-bg); }
+.flow li b { font-weight: 600; } .flow li p { margin: 2px 0 4px; font-size: 14px; }
+.flow-says { min-height: 22px; margin: 12px 0 8px; } .flow-hint { font-size: 13px; color: var(--lib-mute); margin: 12px 0 0; }
+.flow-buttons { display: flex; gap: 8px; }
+.flow button.flow-next, .flow button.flow-again { font: 600 14px -apple-system, sans-serif; height: 40px; padding: 0 20px; border-radius: 20px; border: 0; cursor: pointer; background: var(--lib-ink); color: var(--lib-bg); }
+.flow button.flow-again { background: var(--lib-wash); color: var(--lib-ink); }
+.flow button:disabled { opacity: 0.5; } .flow button:focus-visible { outline: 3px solid #55adea; outline-offset: 2px; }
+@media (max-width: 860px) { .flow { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 8px 12px 24px; } .flow li:not([aria-current]) { display: none; } }
+/* Foundations */
+.fnd { padding: 4px 24px 40px; margin: 0 auto; } .fnd h2 { margin: 26px 0 10px; }
+.fnd-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+.fnd-swatches div { display: grid; gap: 2px; justify-items: start; } .fnd-swatches i { width: 100%; height: 56px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--lib-line); margin-bottom: 6px; }
+.fnd-swatches b { font: 600 13px ui-monospace, Menlo, monospace; } .fnd-swatches span { font-size: 13px; color: var(--lib-mute); }
+.fnd-line { display: grid; grid-template-columns: 130px 1fr; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--lib-line); } .fnd-line span { font-size: 13px; color: var(--lib-mute); } .fnd-line p { margin: 0; line-height: 1.25; }
+.fnd-bars td { vertical-align: middle; } .fnd-gap { display: block; height: 18px; background: #55adea; border-radius: 2px; } .fnd-corner { display: block; width: 84px; height: 44px; background: var(--lib-wash); border: 1.5px solid var(--lib-blue); }
+.fnd-dot { display: block; width: 28px; height: 18px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--lib-line); }
+.fnd-shadows, .fnd-curves, .fnd-faces, .fnd-cast { display: flex; flex-wrap: wrap; gap: 28px; } .fnd-shadows div, .fnd-curves div { width: 210px; display: grid; gap: 10px; align-content: start; justify-items: start; } .fnd-shadows i { width: 150px; height: 80px; border-radius: 14px; background: var(--lib-card); } .fnd-shadows span, .fnd-curves span { font-size: 13px; color: var(--lib-mute); }
+.fnd-track { display: block; width: 210px; height: 24px; border-radius: 12px; background: var(--lib-wash); } .fnd-track i { display: block; width: 24px; height: 24px; border-radius: 50%; background: var(--lib-blue); margin-right: 6px; }
+.fnd figure { margin: 0; display: grid; justify-items: center; align-content: end; gap: 6px; font-size: 13px; text-align: center; } .fnd-cast figure { width: 210px; } .fnd-cast img { object-fit: contain; } .fnd figcaption { display: grid; gap: 3px; justify-items: center; } .fnd-three { display: flex; gap: 4px; } .fnd-three i { width: 26px; height: 14px; border-radius: 4px; }
+@media (max-width: 600px) { .fnd { padding: 4px 12px 32px; } .fnd-line { grid-template-columns: 90px 1fr; } }
+/* Overview */
+.over { max-width: 1080px; margin: 0 auto; padding: 40px 28px 80px; } .over header { display: flex; gap: 20px; align-items: center; } .over header img { border-radius: 14px; }
+@media (max-width: 600px) { .over header { display: grid; } .over h1 { font-size: 30px; } .over { padding: 24px 16px 60px; } }
+.over-nums { display: flex; flex-wrap: wrap; gap: 14px 44px; margin: 28px 0 8px; } .over-nums div { display: grid; } .over-nums b { font: 400 40px/1.1 system-ui, sans-serif; font-variant-numeric: tabular-nums; } .over-nums span { color: var(--lib-mute); font-size: 14px; }
+.over-sections { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; } .lib-page .over-sections a { display: grid; gap: 4px; align-content: start; padding: 16px 18px; border: 1px solid var(--lib-line); border-radius: 16px; background: var(--lib-card); color: var(--lib-ink); text-decoration: none; }
+.over-sections a:hover { border-color: var(--lib-blue); } .over-sections a:focus-visible { outline: 3px solid #55adea; outline-offset: 2px; } .over-sections span { font-size: 13.5px; color: var(--lib-mute); } .over-sections small { font-size: 12px; color: var(--lib-blue); margin-top: 6px; }
+.over-find { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 18px 0; font-size: 14px; } .over-find :is(input, select) { font: inherit; color: inherit; background: var(--lib-card); border: 1px solid var(--lib-line); border-radius: 10px; padding: 8px 12px; margin-left: 6px; } .over-find input { width: 230px; } .over-find :is(input, select):focus-visible { outline: 3px solid #55adea; } .over-find span { color: var(--lib-mute); }
+.beside { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 8px 20px 32px; align-items: start; } .beside figure { margin: 0; padding: 12px 0; font: 13px/1.4 -apple-system, sans-serif; color: var(--lib-mute); } .beside figcaption { text-align: center; margin-top: 10px; } .beside figcaption b { color: var(--lib-blue); }
+.beside .lib-captured img { border-radius: 60px; border: 11px solid #0b0b0b; } .beside > .lib-captured { padding: 12px 0; }
+@media (max-width: 860px) { .beside { grid-template-columns: 1fr; } }
+/* A story of the web app on a phone is drawn at a phone's width on its page too. */
+.lib-page[data-phone-browser] .lib-shown :is(.sb-story, .docs-story, [id^="story--"]) iframe { display: block; width: 390px !important; margin: 0 auto; }
+.iphone iframe { border-radius: 55px; } .beside .lib-captured img { width: 426px; }
+/* A walk is as tall as its app: the page scrolls, never the stage. */
+.lib-stage:has(> .flow) { height: auto !important; overflow: visible; }
+@media (max-width: 700px) { .every :is(th, td):nth-child(2) { display: none; } }
